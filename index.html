@@ -1,15 +1,1013 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="zh-Hant" class="scroll-smooth dark">
 <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <!-- 核心 SEO Meta 標籤 -->
+  <title>林昱澄 Yu Cheng Lin | 演算法競賽選手 & 軟體開發者 (NUTC CSIE)</title>
+  <meta name="description" content="林昱澄 (Yu Cheng Lin)，就讀於國立臺中科技大學資訊工程系 (NUTC CSIE)。演算法競賽隊伍 Team NUTC_HLC 成員，曾晉級 2026 ICPC Asia Taiwan Regional 台灣區域賽，並於 2026 ICPC 東京科學大學邀請賽獲得 First Solution 首解成就。專精於 C++ 演算法設計、Python 與全端軟體開發。" />
+  <meta name="keywords" content="林昱澄, Yu Cheng Lin, ICPC, NUTC, 國立臺中科技大學, 資訊工程系, Team NUTC_HLC, 演算法競賽, C++, 軟體開發, TOPC, NCPC, PUPC, AdmissionPilot" />
+  <meta name="author" content="林昱澄 Yu Cheng Lin" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph / 社群分享標籤 -->
+  <meta property="og:title" content="林昱澄 Yu Cheng Lin | 演算法競賽選手 & 軟體開發者 (NUTC CSIE)" />
+  <meta property="og:description" content="國立臺中科技大學資工系｜Team NUTC_HLC 演算法競賽選手｜2026 ICPC 台灣區域賽晉級 & 東京邀請賽 First Solution 首解成就。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="zh_TW" />
+
+  <!-- JSON-LD 結構化資料 (Schema.org Person) 強化 Google 身分識別 -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "林昱澄",
+    "alternateName": "Yu Cheng Lin",
+    "jobTitle": "演算法競賽選手 & 軟體開發者",
+    "description": "國立臺中科技大學資訊工程系學生，Team NUTC_HLC 演算法競賽選手，2026 ICPC 台灣區域賽晉級與東京科學大學邀請賽 First Solution 獲得者。",
+    "affiliation": {
+      "@type": "CollegeOrUniversity",
+      "name": "國立臺中科技大學 資訊工程系 (National Taichung University of Science and Technology, CSIE)"
+    },
+    "memberOf": {
+      "@type": "Organization",
+      "name": "Team NUTC_HLC"
+    },
+    "knowsAbout": [
+      "Competitive Programming",
+      "Algorithms and Data Structures",
+      "C++",
+      "Python",
+      "Java",
+      "Software Development",
+      "ICPC"
+    ],
+    "award": [
+      "2026 ICPC Tokyo Invitational Contest - First Solution",
+      "2026 ICPC Asia Taiwan Regional Finalist (Team NUTC_HLC)",
+      "全國實務軟體競賽第二名",
+      "2025 PUPC 全國私立大專校院程式設計競賽獲獎"
+    ],
+    "sameAs": [
+      "https://github.com/lin20060331-png"
+    ]
+  }
+  </script>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Inter, Noto Sans TC & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            slateDark: '#0B0F19',
+            cardDark: '#111827',
+            borderDark: '#1F2937',
+            techBlue: '#38BDF8',
+            techCyan: '#0EA5E9',
+            termGreen: '#10B981',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #0B0F19;
+      color: #F3F4F6;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.06) 0%, transparent 40%),
+        radial-gradient(circle at 85% 30%, rgba(16, 185, 129, 0.05) 0%, transparent 40%);
+    }
+
+    /* 細微網格背景 */
+    .bg-grid {
+      background-size: 36px 36px;
+      background-image: 
+        linear-gradient(to right, rgba(31, 41, 55, 0.35) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(31, 41, 55, 0.35) 1px, transparent 1px);
+    }
+
+    /* 終端機游標閃爍 */
+    .cursor-blink {
+      animation: blink 1s step-end infinite;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* 自訂捲軸 */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0B0F19;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1F2937;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #374151;
+    }
+  </style>
 </head>
+<body class="font-sans antialiased selection:bg-sky-500/30 selection:text-sky-200 overflow-x-hidden">
 
-<body>
-    <h1 id="output">載入中...</h1>
-    <p>GitHub: <a href="https://github.com/lin20060331-png">點擊連結</a></p>
-    <script src="chad.js"></script>
+  <!-- 提示訊息 Toast (取代 alert) -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="flex items-center gap-3 bg-gray-900/95 border border-emerald-500/50 text-gray-100 px-4 py-3 rounded-xl shadow-2xl backdrop-blur-md">
+      <i class="fa-solid fa-circle-check text-emerald-400 text-lg"></i>
+      <span id="toast-message" class="text-sm font-medium">已複製到剪貼簿</span>
+    </div>
+  </div>
 
-    <script src="chad.js"></script>
+  <!-- 導覽列 Navbar -->
+  <header class="sticky top-0 z-40 w-full bg-[#0B0F19]/85 backdrop-blur-md border-b border-gray-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Logo -->
+        <a href="#" class="flex items-center gap-2.5 group">
+          <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-sky-400 to-emerald-400 flex items-center justify-center text-gray-950 font-mono font-bold text-sm shadow-lg shadow-sky-500/20 group-hover:scale-105 transition-transform">
+            YL
+          </div>
+          <span class="font-mono font-bold text-base sm:text-lg tracking-tight text-white">
+            YuChengLin<span class="text-sky-400">.dev</span>
+          </span>
+        </a>
+
+        <!-- 桌面版導覽連結 -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-gray-300">
+          <a href="#about" class="hover:text-sky-400 transition-colors">關於我</a>
+          <a href="#competitions" class="hover:text-sky-400 transition-colors">ICPC 與競賽紀錄</a>
+          <a href="#codebook" class="hover:text-sky-400 transition-colors">技術棧與模板庫</a>
+          <a href="#projects" class="hover:text-sky-400 transition-colors">代表專案</a>
+        </nav>
+
+        <!-- 右側快捷功能與手機漢堡按鈕 -->
+        <div class="flex items-center gap-2.5">
+          <button onclick="copyFullHTML()" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-sky-500/10 hover:bg-sky-500/20 border border-sky-500/30 text-sky-400 text-xs font-mono font-semibold transition-all cursor-pointer" title="複製完整 HTML 程式碼以便上傳 GitHub Pages">
+            <i class="fa-solid fa-code"></i>
+            <span>複製網頁原始碼</span>
+          </button>
+
+          <button onclick="openDeployModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 text-xs font-medium transition-all cursor-pointer">
+            <i class="fa-solid fa-rocket"></i>
+            <span class="hidden sm:inline">上架指南</span>
+          </button>
+
+          <!-- 手機版選單按鈕 -->
+          <button id="mobile-menu-btn" class="md:hidden p-2.5 rounded-xl text-gray-400 hover:text-white hover:bg-gray-800/80 transition-colors" aria-label="開啟選單">
+            <i class="fa-solid fa-bars text-lg"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 手機版下拉選單 -->
+    <div id="mobile-menu" class="hidden md:hidden bg-[#111827] border-b border-gray-800 px-4 pt-2 pb-5 space-y-2">
+      <a href="#about" class="block px-3 py-2.5 rounded-xl text-base font-medium text-gray-300 hover:bg-gray-800 hover:text-sky-400">關於我</a>
+      <a href="#competitions" class="block px-3 py-2.5 rounded-xl text-base font-medium text-gray-300 hover:bg-gray-800 hover:text-sky-400">ICPC 與競賽紀錄</a>
+      <a href="#codebook" class="block px-3 py-2.5 rounded-xl text-base font-medium text-gray-300 hover:bg-gray-800 hover:text-sky-400">技術棧與模板庫</a>
+      <a href="#projects" class="block px-3 py-2.5 rounded-xl text-base font-medium text-gray-300 hover:bg-gray-800 hover:text-sky-400">代表專案</a>
+      <div class="pt-2 border-t border-gray-800">
+        <button onclick="copyFullHTML()" class="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-sky-500/15 border border-sky-500/30 text-sky-400 text-sm font-mono font-semibold">
+          <i class="fa-solid fa-code"></i>
+          <span>複製完整 HTML 原始碼</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero 區塊 -->
+  <section id="about" class="relative bg-grid pt-14 pb-20 sm:pt-20 sm:pb-24 border-b border-gray-800/70">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        
+        <!-- 左側個人介紹 -->
+        <div class="lg:col-span-7 space-y-6">
+          <!-- 狀態徽章 -->
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs sm:text-sm font-mono">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span>Open to Software Engineering & Algorithm Research</span>
+          </div>
+
+          <!-- 主標題 H1 -->
+          <div class="space-y-3">
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
+              林昱澄 <span class="block sm:inline text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-emerald-400">Yu Cheng Lin</span>
+            </h1>
+            <p class="text-base sm:text-lg font-medium text-sky-300/90 leading-relaxed">
+              國立臺中科技大學 資訊工程系 (NUTC CSIE)｜演算法競賽選手 (<span class="font-mono text-emerald-400">Team NUTC_HLC</span>)｜軟體開發者
+            </p>
+          </div>
+
+          <!-- 個人簡介 -->
+          <p class="text-gray-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+            專注於<strong class="text-white font-semibold">演算法設計、資料結構優化</strong>與<strong class="text-white font-semibold">全端軟體開發</strong>。代表 <span class="font-mono text-sky-400">Team NUTC_HLC</span> 征戰 ICPC 國際大學生程式設計競賽與多項全國大專程式設計賽事，致力於將嚴謹的數學邏輯與高效能程式碼轉化為解決真實問題的軟體系統。
+          </p>
+
+          <!-- CTA 按鈕列 -->
+          <div class="flex flex-wrap items-center gap-3.5 pt-2">
+            <a href="#competitions" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-gray-950 font-bold text-sm sm:text-base shadow-lg shadow-sky-500/25 transition-all">
+              <i class="fa-solid fa-trophy"></i>
+              <span>查看 ICPC 競賽紀錄</span>
+            </a>
+
+            <a href="https://github.com/lin20060331-png" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gray-800/90 hover:bg-gray-700 border border-gray-700 text-white font-semibold text-sm sm:text-base transition-all">
+              <i class="fa-brands fa-github text-lg"></i>
+              <span>GitHub</span>
+            </a>
+
+            <button onclick="copyProfileSummary()" class="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-[#111827] hover:bg-gray-800 border border-gray-700/80 text-gray-300 hover:text-white font-medium text-sm transition-all cursor-pointer">
+              <i class="fa-regular fa-copy text-sky-400"></i>
+              <span>複製個人簡介</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 右側終端機卡片 -->
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl bg-[#111827] border border-gray-800 shadow-2xl overflow-hidden">
+            <!-- 終端機頂部視窗列 -->
+            <div class="flex items-center justify-between px-4 py-3 bg-gray-900/90 border-b border-gray-800">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+                <span class="w-3 h-3 rounded-full bg-amber-500/80"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+              </div>
+              <span class="text-xs font-mono text-gray-400">yucheng@nutc-hlc:~/profile</span>
+              <span class="text-xs font-mono text-emerald-400">C++20</span>
+            </div>
+
+            <!-- 終端機內容 -->
+            <div class="p-5 sm:p-6 font-mono text-xs sm:text-sm space-y-3.5 leading-relaxed">
+              <div>
+                <span class="text-emerald-400">$</span> <span class="text-sky-300">cat</span> contestant_info.json
+              </div>
+              <div class="text-gray-300 pl-2 border-l-2 border-gray-800 space-y-1">
+                <div>{</div>
+                <div class="pl-4"><span class="text-sky-400">"name"</span>: <span class="text-amber-300">"林昱澄 (Yu Cheng Lin)"</span>,</div>
+                <div class="pl-4"><span class="text-sky-400">"university"</span>: <span class="text-amber-300">"國立臺中科技大學 資工系"</span>,</div>
+                <div class="pl-4"><span class="text-sky-400">"icpc_team"</span>: <span class="text-emerald-400">"Team NUTC_HLC"</span>,</div>
+                <div class="pl-4"><span class="text-sky-400">"highlights"</span>: [</div>
+                <div class="pl-8 text-gray-200">"2026 ICPC Taiwan Regional",</div>
+                <div class="pl-8 text-emerald-300">"2026 ICPC Tokyo First Solution"</div>
+                <div class="pl-4">],</div>
+                <div class="pl-4"><span class="text-sky-400">"languages"</span>: [<span class="text-amber-300">"C++"</span>, <span class="text-amber-300">"Python"</span>, <span class="text-amber-300">"Java"</span>]</div>
+                <div>}</div>
+              </div>
+              <div class="pt-1 flex items-center gap-1.5">
+                <span class="text-emerald-400">$</span>
+                <span id="terminal-typing" class="text-gray-200">./solve --problem=ICPC_Regional</span>
+                <span class="w-2 h-4 bg-sky-400 inline-block cursor-blink"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 關鍵數據亮點 (Stats Strip) -->
+  <section class="py-10 bg-[#0D1322] border-b border-gray-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        
+        <div class="p-5 rounded-2xl bg-[#111827]/90 border border-gray-800 hover:border-sky-500/40 transition-colors">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-mono uppercase tracking-wider text-sky-400 font-semibold">ICPC Regional</span>
+            <i class="fa-solid fa-globe text-sky-400/70"></i>
+          </div>
+          <div class="text-lg sm:text-xl font-bold text-white">2026 台灣區域賽</div>
+          <p class="text-xs text-gray-400 mt-1">Team NUTC_HLC 晉級決賽隊伍</p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-[#111827]/90 border border-gray-800 hover:border-emerald-500/40 transition-colors">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold">First Solution</span>
+            <i class="fa-solid fa-bolt text-emerald-400/70"></i>
+          </div>
+          <div class="text-lg sm:text-xl font-bold text-white">東京邀請賽首解</div>
+          <p class="text-xs text-gray-400 mt-1">2026 ICPC 東京科學大學邀請賽</p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-[#111827]/90 border border-gray-800 hover:border-amber-500/40 transition-colors">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-mono uppercase tracking-wider text-amber-400 font-semibold">National Awards</span>
+            <i class="fa-solid fa-award text-amber-400/70"></i>
+          </div>
+          <div class="text-lg sm:text-xl font-bold text-white">全國賽第二名 & 獲獎</div>
+          <p class="text-xs text-gray-400 mt-1">全國實務軟體競賽 & PUPC 肯定</p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-[#111827]/90 border border-gray-800 hover:border-purple-500/40 transition-colors">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-mono uppercase tracking-wider text-purple-400 font-semibold">Core Stack</span>
+            <i class="fa-solid fa-terminal text-purple-400/70"></i>
+          </div>
+          <div class="text-lg sm:text-xl font-bold text-white font-mono">C++ · Python · Java</div>
+          <p class="text-xs text-gray-400 mt-1">演算法競程與全端系統開發</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ICPC 與演算法競賽經歷 (Competitive Programming Timeline) -->
+  <section id="competitions" class="py-20 border-b border-gray-800/70">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- 區塊標題與篩選器 -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <div class="inline-flex items-center gap-2 text-sky-400 font-mono text-xs sm:text-sm font-semibold mb-2">
+            <span>// COMPETITIVE PROGRAMMING & AWARDS</span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">ICPC 與競賽經歷紀錄</h2>
+          <p class="text-gray-400 text-sm sm:text-base mt-2 max-w-2xl">
+            代表 <span class="text-gray-200 font-mono">Team NUTC_HLC</span> 參與國內外大專程式設計與實務軟體競賽之完整紀錄。
+          </p>
+        </div>
+
+        <!-- 篩選按鈕群組 -->
+        <div class="flex flex-wrap gap-2" id="filter-buttons">
+          <button data-filter="all" class="filter-btn active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-sky-500 text-gray-950 font-semibold transition-all cursor-pointer">
+            全部紀錄
+          </button>
+          <button data-filter="icpc" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-gray-800/80 text-gray-300 hover:bg-gray-700 transition-all cursor-pointer">
+            ICPC 國際賽
+          </button>
+          <button data-filter="national" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-gray-800/80 text-gray-300 hover:bg-gray-700 transition-all cursor-pointer">
+            全國演算法賽
+          </button>
+          <button data-filter="software" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-gray-800/80 text-gray-300 hover:bg-gray-700 transition-all cursor-pointer">
+            實務開發賽
+          </button>
+        </div>
+      </div>
+
+      <!-- 時間軸列表 -->
+      <div class="relative border-l-2 border-gray-800 ml-3 sm:ml-4 space-y-8" id="competition-list">
+        
+        <!-- 項目 1: 2026 ICPC Tokyo Invitational -->
+        <article data-category="icpc" class="comp-item relative pl-7 sm:pl-9 group">
+          <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-emerald-400 ring-4 ring-[#0B0F19] group-hover:scale-125 transition-transform"></span>
+          <div class="p-6 rounded-2xl bg-[#111827] border border-gray-800 hover:border-emerald-500/50 transition-all shadow-lg">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-mono text-xs font-bold">
+                  FIRST SOLUTION 首解成就
+                </span>
+                <span class="px-2.5 py-1 rounded-lg bg-gray-800 text-gray-300 font-mono text-xs">
+                  2026 · 國際邀請賽
+                </span>
+              </div>
+              <span class="text-xs font-mono text-gray-400">Institute of Science Tokyo (東京科學大學)</span>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2">
+              2026 ICPC Tokyo Invitational Contest（東京科學大學邀請賽）
+            </h3>
+            <p class="text-gray-300 text-sm sm:text-base leading-relaxed mb-4">
+              代表國立臺中科技大學 <strong class="text-white">Team NUTC_HLC</strong> 赴日本東京參加國際大學生程式設計邀請賽，與亞洲各國頂尖大學隊伍同場競技，成功在賽中率先解出關鍵題目，奪得 <strong class="text-emerald-400">First Solution（全場首解）</strong> 榮譽。
+            </p>
+            <div class="flex flex-wrap gap-2 text-xs font-mono">
+              <span class="px-2.5 py-1 rounded-md bg-gray-900 text-sky-300 border border-gray-800">#ICPC</span>
+              <span class="px-2.5 py-1 rounded-md bg-gray-900 text-emerald-300 border border-gray-800">#First_Solution</span>
+              <span class="px-2.5 py-1 rounded-md bg-gray-900 text-gray-300 border border-gray-800">#Team_NUTC_HLC</span>
+              <span class="px-2.5 py-1 rounded-md bg-gray-900 text-gray-300 border border-gray-800">#C++</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 項目 2: 2026 ICPC Asia Taiwan Regional -->
+        <article data-category="icpc" class="comp-item relative pl-7 sm:pl-9 group">
+          <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-sky-400 ring-4 ring-[#0B0F19] group-hover:scale-125 transition-transform"></span>
+          <div class="p-6 rounded-2xl bg-[#111827] border border-gray-800 hover:border-sky-500/50 transition-all shadow-lg">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <span class="px-2.5 py-1 rounded-lg bg-sky-500/15 border border-sky-500/30 text-sky-400 font-mono text-xs font-bold">
+                  REGIONAL FINALIST 區域賽晉級
+                </span>
+                <span class="px-2.5 py-1 rounded-lg bg-gray-800 text-gray-300 font-mono text-xs">
+                  2026 · ICPC 亞洲區域賽
+                </span>
+              </div>
+              <span class="text-xs font-mono text-gray-400">國立雲林科技大學 (YunTech)</span>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2">
+              2026 ICPC Asia Taiwan Regional（亞洲台灣區區域賽）
+            </h3>
+            <p class="text-gray-300 text-sm sm:text-base leading-relaxed mb-4">
+              通過台灣線上資格賽選拔，代表 <strong class="text-white">Team NUTC_HLC</strong> 晉級於國立雲林科技大學舉辦之 ICPC 台灣區域賽正式決賽。在 5 小時高強度英文題目與單機協作賽制中，負責 <strong class="text-sky-300">C++ 演算法實作、資料結構優化與圖論題型</strong> 求解。
+            </p>
+            <div class="flex flex-wrap gap-2 text-xs font-mono">
+              <span class="px-2.5 py-1 rounded-md bg-gray-900 text-sky-300 border border-gray-800">#ICPC_Taiwan_Regional</span>
+              <span class="px-2.5 py-1 rounded-md bg-gray-900 text-gray-300 border border-gray-800">#Graph_Theory</span>
+              <span class="px-2.5 py-1 rounded-md bg-gray-900 text-gray-300 border border-gray-800">#Data_Structures</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 項目 3: 2026 TOPC / TUPC / NCPC -->
+        <article data-category="national" class="comp-item relative pl-7 sm:pl-9 group">
+          <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-purple-400 ring-4 ring-[#0B0F19] group-hover:scale-125 transition-transform"></span>
+          <div class="p-6 rounded-2xl bg-[#111827] border border-gray-800 hover:border-purple-500/50 transition-all shadow-lg">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <span class="px-2.5 py-1 rounded-lg bg-purple-500/15 border border-purple-500/30 text-purple-300 font-mono text-xs font-bold">
+                  NATIONAL CONTESTS
+                </span>
+                <span class="px-2.5 py-1 rounded-lg bg-gray-800 text-gray-300 font-mono text-xs">
+                  2026 · 全國大專程式競賽
+                </span>
+              </div>
+              <span class="text-xs font-mono text-gray-400">Taiwan</span>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2">
+              2026 TOPC / TUPC / NCPC 全國大專電腦軟體設計競賽
+            </h3>
+            <p class="text-gray-300 text-sm sm:text-base leading-relaxed mb-4">
+              參與台灣線上程式設計競賽（TOPC）、全國大專院校程式設計競賽（TUPC）及教育部全國大專電腦軟體設計競賽（NCPC），持續磨練動態規劃（DP）、數論與快速除錯能力，累積豐富的團隊分工默契。
+            </p>
+            <div class="flex flex-wrap gap-2 text-xs font-mono">
+              <span class="px-2.5 py-1 rounded-md bg-gray-900 text-purple-300 border border-gray-800">#TOPC</span>
+              <span class="px-2.5 py-1 rounded-md bg-gray-900 text-purple-300 border border-gray-800">#NCPC</span>
+              <span class="px-2.5 py-1 rounded-md bg-gray-900 text-gray-300 border border-gray-800">#Dynamic_Programming</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 項目 4: 2025 PUPC -->
+        <article data-category="national" class="comp-item relative pl-7 sm:pl-9 group">
+          <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-sky-400/80 ring-4 ring-[#0B0F19] group-hover:scale-125 transition-transform"></span>
+          <div class="p-6 rounded-2xl bg-[#111827] border border-gray-800 hover:border-sky-500/40 transition-all shadow-lg">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <span class="px-2.5 py-1 rounded-lg bg-sky-500/15 border border-sky-500/30 text-sky-300 font-mono text-xs font-bold">
+                  AWARD WINNER 競賽獲獎
+                </span>
+                <span class="px-2.5 py-1 rounded-lg bg-gray-800 text-gray-300 font-mono text-xs">
+                  2025 · 全國程式設計賽
+                </span>
+              </div>
+              <span class="text-xs font-mono text-gray-400">第15屆 PUPC</span>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2">
+              PUPC 2025（第15屆全國私立大專校院程式設計競賽）
+            </h3>
+            <p class="text-gray-300 text-sm sm:text-base leading-relaxed mb-4">
+              代表參賽隊伍與全國大專院校程式設計好手同場較勁，於限時演算法解題賽制中穩定發揮並榮獲競賽獎項肯定。
+            </p>
+            <div class="flex flex-wrap gap-2 text-xs font-mono">
+              <span class="px-2.5 py-1 rounded-md bg-gray-900 text-sky-300 border border-gray-800">#PUPC_2025</span>
+              <span class="px-2.5 py-1 rounded-md bg-gray-900 text-gray-300 border border-gray-800">#Algorithm_Design</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 項目 5: 全國實務軟體競賽 -->
+        <article data-category="software" class="comp-item relative pl-7 sm:pl-9 group">
+          <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-amber-400 ring-4 ring-[#0B0F19] group-hover:scale-125 transition-transform"></span>
+          <div class="p-6 rounded-2xl bg-[#111827] border border-gray-800 hover:border-amber-500/50 transition-all shadow-lg">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <span class="px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-500/30 text-amber-300 font-mono text-xs font-bold">
+                  2ND PLACE 全國第二名 & 佳作
+                </span>
+                <span class="px-2.5 py-1 rounded-lg bg-gray-800 text-gray-300 font-mono text-xs">
+                  2025 – 2026 · 實務專題開發
+                </span>
+              </div>
+              <span class="text-xs font-mono text-gray-400">Software Engineering</span>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2">
+              全國大專實務軟體開發競賽（榮獲第二名與佳作）
+            </h3>
+            <p class="text-gray-300 text-sm sm:text-base leading-relaxed mb-4">
+              除了純演算法競程外，亦將程式設計與系統架構能力應用於實務軟體開發，於全國性實務軟體競賽中分別獲得<strong class="text-amber-300">全國第二名</strong>與<strong class="text-amber-300">佳作</strong>佳績，具備從需求分析、後端邏輯實作到完整產品交付的開發經驗。
+            </p>
+            <div class="flex flex-wrap gap-2 text-xs font-mono">
+              <span class="px-2.5 py-1 rounded-md bg-gray-900 text-amber-300 border border-gray-800">#Hackathon</span>
+              <span class="px-2.5 py-1 rounded-md bg-gray-900 text-gray-300 border border-gray-800">#FullStack</span>
+              <span class="px-2.5 py-1 rounded-md bg-gray-900 text-gray-300 border border-gray-800">#System_Design</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 技術棧與演算法模板庫 (Tech Stack & Codebook) -->
+  <section id="codebook" class="py-20 bg-[#0D1322]/60 border-b border-gray-800/70">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="mb-12">
+        <div class="inline-flex items-center gap-2 text-emerald-400 font-mono text-xs sm:text-sm font-semibold mb-2">
+          <span>// TECH STACK & C++ CODEBOOK</span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">技術棧與演算法模板庫</h2>
+        <p class="text-gray-400 text-sm sm:text-base mt-2 max-w-2xl">
+          日常開發與 ICPC 競賽中使用的核心程式語言，以及標準化 C++ 競程模板片段。
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- 左側核心語言卡片 (5 cols) -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="p-5 rounded-2xl bg-[#111827] border border-gray-800 hover:border-sky-500/40 transition-all">
+            <div class="flex items-center gap-3 mb-2">
+              <span class="w-9 h-9 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center font-mono font-bold text-sm">C++</span>
+              <div>
+                <h3 class="font-bold text-white">C++ (C++17 / C++20)</h3>
+                <p class="text-xs text-sky-400 font-mono">Primary Competitive Language</p>
+              </div>
+            </div>
+            <p class="text-sm text-gray-300 leading-relaxed">
+              熟悉 STL 容器、指標與記憶體管理，擅長圖論（Dijkstra, SCC, 網路流）、線段樹（Segment Tree）、並查集（DSU）與數論演算法實作。
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-[#111827] border border-gray-800 hover:border-emerald-500/40 transition-all">
+            <div class="flex items-center gap-3 mb-2">
+              <span class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center font-mono font-bold text-sm">Py</span>
+              <div>
+                <h3 class="font-bold text-white">Python</h3>
+                <p class="text-xs text-emerald-400 font-mono">Data, AI & Rapid Prototyping</p>
+              </div>
+            </div>
+            <p class="text-sm text-gray-300 leading-relaxed">
+              用於大數運算、自動化腳本、影像處理（OpenCV / Pillow）以及 Web 後端 API 開發與智慧輔助系統建置。
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-[#111827] border border-gray-800 hover:border-amber-500/40 transition-all">
+            <div class="flex items-center gap-3 mb-2">
+              <span class="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center font-mono font-bold text-sm">Jv</span>
+              <div>
+                <h3 class="font-bold text-white">Java & Web Technologies</h3>
+                <p class="text-xs text-amber-400 font-mono">OOP & Application Development</p>
+              </div>
+            </div>
+            <p class="text-sm text-gray-300 leading-relaxed">
+              具備物件導向系統設計（OOP）基礎，並結合 HTML/CSS/JavaScript 與 Git/GitHub 進行跨平台專案協作與版本控制。
+            </p>
+          </div>
+        </div>
+
+        <!-- 右側互動式 C++ Codebook 預覽器 (7 cols) -->
+        <div class="lg:col-span-7">
+          <div class="rounded-2xl bg-[#111827] border border-gray-800 shadow-2xl overflow-hidden">
+            <!-- 模板切換分頁列 -->
+            <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-3 bg-gray-900 border-b border-gray-800">
+              <div class="flex flex-wrap items-center gap-1.5" id="code-tabs">
+                <button data-snippet="dsu" class="code-tab active px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-sky-500/20 text-sky-400 border border-sky-500/30 cursor-pointer">
+                  dsu.cpp
+                </button>
+                <button data-snippet="dijkstra" class="code-tab px-3 py-1.5 rounded-lg text-xs font-mono font-medium text-gray-400 hover:text-gray-200 hover:bg-gray-800 cursor-pointer">
+                  dijkstra.cpp
+                </button>
+                <button data-snippet="modpow" class="code-tab px-3 py-1.5 rounded-lg text-xs font-mono font-medium text-gray-400 hover:text-gray-200 hover:bg-gray-800 cursor-pointer">
+                  fast_pow.cpp
+                </button>
+              </div>
+
+              <button onclick="copyCurrentCode()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-300 hover:text-white text-xs font-mono transition-colors cursor-pointer">
+                <i class="fa-regular fa-copy"></i>
+                <span>複製模板</span>
+              </button>
+            </div>
+
+            <!-- 程式碼顯示區塊 -->
+            <div class="p-4 sm:p-5 overflow-x-auto bg-[#0B0F19]/90">
+              <pre class="font-mono text-xs sm:text-sm leading-relaxed text-gray-200"><code id="code-display"></code></pre>
+            </div>
+
+            <!-- 底部複雜度說明 -->
+            <div class="px-4 py-2.5 bg-gray-900/80 border-t border-gray-800 flex items-center justify-between text-xs font-mono text-gray-400">
+              <span id="code-meta">Time Complexity: O(α(N)) amortized · Team NUTC_HLC Codebook</span>
+              <span class="text-emerald-400">Verified AC</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 代表專案 (Featured Projects) -->
+  <section id="projects" class="py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+        <div>
+          <div class="inline-flex items-center gap-2 text-sky-400 font-mono text-xs sm:text-sm font-semibold mb-2">
+            <span>// FEATURED PROJECTS & ORGANIZATIONS</span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">代表專案與開源組織</h2>
+          <p class="text-gray-400 text-sm sm:text-base mt-2">
+            將演算法思維與軟體工程實踐結合的開發作品。
+          </p>
+        </div>
+
+        <a href="https://github.com/lin20060331-png" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-mono text-sky-400 hover:text-sky-300 transition-colors">
+          <span>前往 GitHub 查看更多儲存庫</span>
+          <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+        
+        <!-- 專案 1: AdmissionPilot -->
+        <div class="group rounded-2xl bg-[#111827] border border-gray-800 hover:border-sky-500/50 p-6 sm:p-8 flex flex-col justify-between transition-all shadow-xl">
+          <div>
+            <div class="flex items-center justify-between gap-4 mb-4">
+              <div class="w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-sky-400 text-xl">
+                <i class="fa-solid fa-compass-drafting"></i>
+              </div>
+              <a href="https://github.com/lin20060331-png" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-xl bg-gray-800/80 hover:bg-gray-700 text-gray-300 hover:text-white transition-colors" aria-label="查看 AdmissionPilot GitHub">
+                <i class="fa-brands fa-github text-lg"></i>
+              </a>
+            </div>
+
+            <h3 class="text-xl sm:text-2xl font-bold text-white group-hover:text-sky-400 transition-colors mb-2">
+              AdmissionPilot 智慧升學輔助系統
+            </h3>
+            <p class="text-gray-300 text-sm sm:text-base leading-relaxed mb-6">
+              針對高中職與升學考生設計的智慧輔助平台，整合科系探索、個人興趣與成績落點分析、學習歷程架構建議與書審資料檢核功能，協助學生系統化規劃升學路徑。
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-2 pt-4 border-t border-gray-800/80 text-xs font-mono">
+            <span class="px-2.5 py-1 rounded-lg bg-sky-500/10 text-sky-300 border border-sky-500/20">Python</span>
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">Web App</span>
+            <span class="px-2.5 py-1 rounded-lg bg-gray-800 text-gray-300">Data Analysis</span>
+          </div>
+        </div>
+
+        <!-- 專案 2: UniNavi-Nutc -->
+        <div class="group rounded-2xl bg-[#111827] border border-gray-800 hover:border-emerald-500/50 p-6 sm:p-8 flex flex-col justify-between transition-all shadow-xl">
+          <div>
+            <div class="flex items-center justify-between gap-4 mb-4">
+              <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-xl">
+                <i class="fa-solid fa-map-location-dot"></i>
+              </div>
+              <a href="https://github.com/UniNavi-Nutc" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-xl bg-gray-800/80 hover:bg-gray-700 text-gray-300 hover:text-white transition-colors" aria-label="查看 UniNavi-Nutc GitHub 組織">
+                <i class="fa-brands fa-github text-lg"></i>
+              </a>
+            </div>
+
+            <h3 class="text-xl sm:text-2xl font-bold text-white group-hover:text-emerald-400 transition-colors mb-2">
+              UniNavi-Nutc 校園導航與開發者組織
+            </h3>
+            <p class="text-gray-300 text-sm sm:text-base leading-relaxed mb-6">
+              參與並管理國立臺中科技大學校園開發者組織 <span class="font-mono text-emerald-400">UniNavi-Nutc</span>，專注於校園空間導航、路徑規劃演算法應用與學生日常實用數位工具開發。
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-2 pt-4 border-t border-gray-800/80 text-xs font-mono">
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">GitHub Org</span>
+            <span class="px-2.5 py-1 rounded-lg bg-sky-500/10 text-sky-300 border border-sky-500/20">Pathfinding</span>
+            <span class="px-2.5 py-1 rounded-lg bg-gray-800 text-gray-300">NUTC CSIE</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 頁尾 Footer -->
+  <footer class="bg-[#080B12] border-t border-gray-800/80 py-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        
+        <div class="text-center md:text-left space-y-1.5">
+          <div class="font-mono font-bold text-white text-lg">
+            林昱澄 <span class="text-sky-400">Yu Cheng Lin</span>
+          </div>
+          <p class="text-xs sm:text-sm text-gray-400">
+            國立臺中科技大學 資訊工程系 (NUTC CSIE) · Team NUTC_HLC
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <a href="https://github.com/lin20060331-png" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gray-900 hover:bg-gray-800 border border-gray-800 text-gray-300 hover:text-white text-sm font-mono transition-colors">
+            <i class="fa-brands fa-github"></i>
+            <span>@lin20060331-png</span>
+          </a>
+
+          <button onclick="openDeployModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sky-500/10 hover:bg-sky-500/20 border border-sky-500/30 text-sky-400 text-sm font-medium transition-colors cursor-pointer">
+            <i class="fa-solid fa-cloud-arrow-up"></i>
+            <span>3 分鐘上架 GitHub Pages & SEO 教學</span>
+          </button>
+        </div>
+
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-gray-900 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500 font-mono">
+        <span>© 2026 林昱澄 Yu Cheng Lin. Built with Semantic HTML & SEO Schema.</span>
+        <span>Last Updated: 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- GitHub Pages 部署與 Google SEO 收錄指南彈窗 (Modal) -->
+  <div id="deploy-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="bg-[#111827] border border-gray-700 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl p-6 sm:p-8 space-y-6">
+      <div class="flex items-center justify-between border-b border-gray-800 pb-4">
+        <div class="flex items-center gap-2.5">
+          <i class="fa-solid fa-rocket text-emerald-400 text-xl"></i>
+          <h3 class="text-xl font-bold text-white">如何上架並讓 Google 搜尋到「林昱澄」</h3>
+        </div>
+        <button onclick="closeDeployModal()" class="p-2 rounded-xl text-gray-400 hover:text-white hover:bg-gray-800 transition-colors cursor-pointer">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <div class="space-y-5 text-sm sm:text-base text-gray-300 leading-relaxed">
+        <div class="p-4 rounded-xl bg-gray-900/90 border border-gray-800 space-y-2">
+          <div class="font-bold text-sky-400 font-mono">Step 1：建立 GitHub Pages 免費網站</div>
+          <p class="text-sm">
+            1. 登入你的 GitHub (<code class="text-emerald-400">lin20060331-png</code>)，點擊右上角 <strong>New repository</strong>。<br>
+            2. Repository name 務必填寫為：<code class="px-2 py-0.5 rounded bg-gray-800 text-amber-300">lin20060331-png.github.io</code>（設為 Public）。<br>
+            3. 點擊上方「複製網頁原始碼」按鈕，在 Repo 中新增檔案 <code class="text-sky-300">index.html</code> 並貼上儲存。
+          </p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-gray-900/90 border border-gray-800 space-y-2">
+          <div class="font-bold text-emerald-400 font-mono">Step 2：確認網站自動上線</div>
+          <p class="text-sm">
+            等待約 1～2 分鐘，開啟瀏覽器前往 <code class="text-sky-300 underline">https://lin20060331-png.github.io</code>，你的個人網站就已經正式公開在網路上了！
+          </p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-gray-900/90 border border-gray-800 space-y-2">
+          <div class="font-bold text-amber-400 font-mono">Step 3：提交 Google Search Console（關鍵！）</div>
+          <p class="text-sm">
+            1. 前往 <strong>Google Search Console</strong>，使用「網址前置字元」輸入你的網址。<br>
+            2. 完成驗證後，在左側選單點擊「網址審查」，貼上網址並按下<strong>「要求建立索引」</strong>。<br>
+            3. 由於本網頁已內建 <strong>JSON-LD Person Schema</strong> 與完整 Meta 標籤，通常在 <strong>3～14 天內</strong>，別人在 Google 搜尋「林昱澄 ICPC」或「林昱澄 台中科大」就能直接查到你的網站！
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-end gap-3 pt-2 border-t border-gray-800">
+        <button onclick="copyFullHTML()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-gray-950 font-bold text-sm transition-colors cursor-pointer">
+          <i class="fa-solid fa-code"></i>
+          <span>立即複製完整 index.html</span>
+        </button>
+        <button onclick="closeDeployModal()" class="px-4 py-2.5 rounded-xl bg-gray-800 hover:bg-gray-700 text-gray-200 font-medium text-sm transition-colors cursor-pointer">
+          關閉
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 互動腳本 -->
+  <script>
+    // 1. 顯示自訂 Toast 通知（取代 alert）
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = message;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+        toast.classList.remove('translate-y-0', 'opacity-100');
+      }, 3000);
+    }
+
+    // 2. 跨環境安全複製文字函式 (相容 iFrame 与現代瀏覽器)
+    function copyTextToClipboard(text, successMessage) {
+      const textArea = document.createElement('textarea');
+      textArea.value = text;
+      textArea.style.position = 'fixed';
+      textArea.style.left = '-9999px';
+      document.body.appendChild(textArea);
+      textArea.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMessage);
+      } catch (err) {
+        showToast('複製失敗，請手動選取複製');
+      }
+      document.body.removeChild(textArea);
+    }
+
+    // 3. 複製完整網頁 HTML 原始碼（方便直接貼上 GitHub Pages）
+    function copyFullHTML() {
+      const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      copyTextToClipboard(fullHtml, '已複製完整 index.html 原始碼！可直接貼上至 GitHub Pages');
+    }
+
+    // 4. 複製個人簡介文字
+    function copyProfileSummary() {
+      const summary = `林昱澄 Yu Cheng Lin｜國立臺中科技大學 資訊工程系 (NUTC CSIE)
+演算法競賽選手 (Team NUTC_HLC) & 軟體開發者
+• 2026 ICPC Tokyo Invitational Contest（東京科學大學邀請賽）First Solution 首解成就
+• 2026 ICPC Asia Taiwan Regional（台灣區域賽）晉級隊伍
+• 2025–2026 全國實務軟體競賽第二名、佳作 & PUPC 獲獎
+• GitHub: https://github.com/lin20060331-png`;
+      copyTextToClipboard(summary, '已複製個人履歷摘要到剪貼簿！');
+    }
+
+    // 5. 手機版漢堡選單切換
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    // 點擊手機選單連結後自動收合
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // 6. 競賽經歷篩選功能
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const compItems = document.querySelectorAll('.comp-item');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        // 更新按鈕樣式
+        filterBtns.forEach(b => {
+          b.classList.remove('active', 'bg-sky-500', 'text-gray-950', 'font-semibold');
+          b.classList.add('bg-gray-800/80', 'text-gray-300');
+        });
+        btn.classList.add('active', 'bg-sky-500', 'text-gray-950', 'font-semibold');
+        btn.classList.remove('bg-gray-800/80', 'text-gray-300');
+
+        const filter = btn.getAttribute('data-filter');
+        compItems.forEach(item => {
+          if (filter === 'all' || item.getAttribute('data-category') === filter) {
+            item.style.display = 'block';
+          } else {
+            item.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // 7. C++ 競程模板切換器 (Codebook Viewer)
+    const codeSnippets = {
+      dsu: {
+        meta: 'Time Complexity: O(α(N)) amortized · Disjoint Set Union (並查集)',
+        code: `#include <bits/stdc++.h>
+using namespace std;
+
+// Disjoint Set Union (並查集) - 路徑壓縮 + 啟發式合併
+struct DSU {
+    vector<int> parent, sz;
+    DSU(int n) : parent(n + 1), sz(n + 1, 1) {
+        iota(parent.begin(), parent.end(), 0);
+    }
+    int find(int x) {
+        return parent[x] == x ? x : parent[x] = find(parent[x]);
+    }
+    bool unite(int a, int b) {
+        a = find(a), b = find(b);
+        if (a == b) return false;
+        if (sz[a] < sz[b]) swap(a, b);
+        parent[b] = a;
+        sz[a] += sz[b];
+        return true;
+    }
+};`
+      },
+      dijkstra: {
+        meta: 'Time Complexity: O((V + E) log V) · Dijkstra Shortest Path',
+        code: `#include <bits/stdc++.h>
+using namespace std;
+using ll = long long;
+const ll INF = 4e18;
+
+// Dijkstra 單源最短路徑 (非負權重圖)
+vector<ll> dijkstra(int start, int n, const vector<vector<pair<int, ll>>>& adj) {
+    vector<ll> dist(n + 1, INF);
+    priority_queue<pair<ll, int>, vector<pair<ll, int>>, greater<>> pq;
+    dist[start] = 0;
+    pq.push({0, start});
+
+    while (!pq.empty()) {
+        auto [d, u] = pq.top();
+        pq.pop();
+        if (d > dist[u]) continue;
+        for (auto [v, w] : adj[u]) {
+            if (dist[u] + w < dist[v]) {
+                dist[v] = dist[u] + w;
+                pq.push({dist[v], v});
+            }
+        }
+    }
+    return dist;
+}`
+      },
+      modpow: {
+        meta: 'Time Complexity: O(log B) · Binary Exponentiation (快速冪)',
+        code: `#include <bits/stdc++.h>
+using namespace std;
+using ll = long long;
+
+// 快速冪取模 (Binary Exponentiation)
+ll mod_pow(ll base, ll exp, ll mod) {
+    ll result = 1;
+    base %= mod;
+    while (exp > 0) {
+        if (exp & 1) result = (__int128)result * base % mod;
+        base = (__int128)base * base % mod;
+        exp >>= 1;
+    }
+    return result;
+}`
+      }
+    };
+
+    let currentSnippetKey = 'dsu';
+    const codeDisplay = document.getElementById('code-display');
+    const codeMeta = document.getElementById('code-meta');
+    const codeTabs = document.querySelectorAll('.code-tab');
+
+    function renderCodeSnippet(key) {
+      currentSnippetKey = key;
+      codeDisplay.textContent = codeSnippets[key].code;
+      codeMeta.textContent = codeSnippets[key].meta;
+    }
+
+    codeTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        codeTabs.forEach(t => {
+          t.classList.remove('active', 'bg-sky-500/20', 'text-sky-400', 'border', 'border-sky-500/30', 'font-semibold');
+          t.classList.add('text-gray-400', 'hover:text-gray-200', 'hover:bg-gray-800');
+        });
+        tab.classList.add('active', 'bg-sky-500/20', 'text-sky-400', 'border', 'border-sky-500/30', 'font-semibold');
+        tab.classList.remove('text-gray-400', 'hover:text-gray-200', 'hover:bg-gray-800');
+        renderCodeSnippet(tab.getAttribute('data-snippet'));
+      });
+    });
+
+    function copyCurrentCode() {
+      copyTextToClipboard(codeSnippets[currentSnippetKey].code, `已複製 ${currentSnippetKey}.cpp 模板程式碼！`);
+    }
+
+    // 8. 部署指南彈窗控制
+    const deployModal = document.getElementById('deploy-modal');
+    function openDeployModal() {
+      deployModal.classList.remove('hidden');
+      deployModal.classList.add('flex');
+    }
+    function closeDeployModal() {
+      deployModal.classList.add('hidden');
+      deployModal.classList.remove('flex');
+    }
+    deployModal.addEventListener('click', (e) => {
+      if (e.target === deployModal) closeDeployModal();
+    });
+
+    // 9. Hero 終端機動態指令輪播
+    const terminalCommands = [
+      './solve --problem=ICPC_Tokyo_Invitational  # [First Solution]',
+      './submit --team=NUTC_HLC --regional=Taiwan',
+      'g++ -std=c++20 -O3 solution.cpp -o run && ./run',
+      'git push origin main  # Deploying YuChengLin.dev'
+    ];
+    let cmdIndex = 0;
+    const terminalTypingEl = document.getElementById('terminal-typing');
+
+    setInterval(() => {
+      cmdIndex = (cmdIndex + 1) % terminalCommands.length;
+      terminalTypingEl.textContent = terminalCommands[cmdIndex];
+    }, 3500);
+
+    // 初始化渲染預設程式碼模板
+    window.addEventListener('DOMContentLoaded', () => {
+      renderCodeSnippet('dsu');
+    });
+  </script>
 </body>
-
 </html>
